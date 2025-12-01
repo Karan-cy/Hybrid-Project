@@ -1,0 +1,204 @@
+ion-content {
+  --background: #f5f5f5;
+}
+
+.population-box {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  color: white;
+
+  ion-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    margin: 10px 0 5px 0;
+    font-size: 36px;
+    font-weight: bold;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    opacity: 0.9;
+  }
+}
+
+.stat-box {
+  text-align: center;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  ion-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+
+  h4 {
+    margin: 5px 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: #7f8c8d;
+  }
+}
+
+.total-facilities {
+  text-align: center;
+  padding: 10px;
+  background: #ecf0f1;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+.analysis-text {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #4ECDC4;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+ion-card {
+  margin: 10px;
+
+  .section-title {
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+// Table scroll container
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Facility Table with Columns
+.facility-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  min-width: 800px;
+
+  thead {
+    tr {
+      th {
+        padding: 15px 10px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 14px;
+        color: white;
+        vertical-align: middle;
+
+        ion-icon {
+          font-size: 18px;
+          vertical-align: middle;
+          margin-right: 5px;
+        }
+      }
+
+      .school-header {
+        background: #3880ff;
+        border-right: 2px solid white;
+      }
+
+      .police-header {
+        background: #eb445a;
+        border-right: 2px solid white;
+      }
+
+      .fire-header {
+        background: #ffc409;
+        border-right: 2px solid white;
+      }
+
+      .healthcare-header {
+        background: #2dd36f;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #e0e0e0;
+
+      &:hover {
+        background-color: #f9f9f9;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      td {
+        padding: 12px 10px;
+        font-size: 13px;
+        color: #2c3e50;
+        vertical-align: top;
+        border-right: 1px solid #e0e0e0;
+
+        &:last-child {
+          border-right: none;
+        }
+
+        &.school-cell {
+          background: #f0f7ff;
+        }
+
+        &.police-cell {
+          background: #fff0f2;
+        }
+
+        &.fire-cell {
+          background: #fffbf0;
+        }
+
+        &.healthcare-cell {
+          background: #f0fff5;
+        }
+
+        // Clickable facility links
+        .facility-link {
+          cursor: pointer;
+          color: #667eea;
+          font-weight: 500;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          transition: all 0.2s;
+
+          &:hover {
+            color: #4a5dce;
+            text-decoration: underline;
+          }
+
+          .location-icon {
+            font-size: 16px;
+            color: #ff6b35;
+          }
+        }
+      }
+    }
+  }
+}
+
+h3 {
+  color: #2c3e50;
+  margin: 10px 0;
+}

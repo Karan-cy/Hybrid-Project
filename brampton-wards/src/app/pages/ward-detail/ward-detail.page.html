@@ -1,0 +1,200 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title *ngIf="ward">Ward {{wardNumber}} - {{ward.name}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="!ward" style="text-align: center; padding: 50px;">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading ward data...</p>
+  </div>
+
+  <div *ngIf="ward">
+    <!-- Population Card -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title> Ward {{wardNumber}}</ion-card-title>
+        <ion-card-subtitle>{{ward.name}}</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="population-box">
+          <ion-icon name="people" color="primary"></ion-icon>
+          <h2>{{ward.population?.toLocaleString() || '0'}}</h2>
+          <p>Total Population (2021)</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Facilities Overview -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Infrastructure & Services</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="6">
+              <div class="stat-box">
+                <ion-icon name="school" color="primary"></ion-icon>
+                <h4>{{facilityTypes.schools}}</h4>
+                <p>Schools</p>
+              </div>
+            </ion-col>
+
+            <ion-col size="6">
+              <div class="stat-box">
+                <ion-icon name="shield" color="danger"></ion-icon>
+                <h4>{{facilityTypes.police}}</h4>
+                <p>Police</p>
+              </div>
+            </ion-col>
+
+            <ion-col size="6">
+              <div class="stat-box">
+                <ion-icon name="flame" color="warning"></ion-icon>
+                <h4>{{facilityTypes.fire}}</h4>
+                <p>Fire</p>
+              </div>
+            </ion-col>
+
+            <ion-col size="6">
+              <div class="stat-box">
+                <ion-icon name="medical" color="success"></ion-icon>
+                <h4>{{facilityTypes.healthcare}}</h4>
+                <p>Healthcare</p>
+              </div>
+            </ion-col>
+          </ion-row>
+
+          <ion-row>
+            <ion-col size="12">
+              <div class="total-facilities">
+                <strong>Total Facilities:</strong> {{ward.facilityCount}}
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- AI Analysis Card -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>AI Infrastructure Analysis</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div *ngIf="loading" style="text-align: center; padding: 20px;">
+          <ion-spinner name="crescent" color="primary"></ion-spinner>
+          <p style="margin-top: 10px;">Analyzing ward infrastructure...</p>
+        </div>
+
+        <div *ngIf="geminiAnalysis && !loading" class="analysis-text">
+          {{geminiAnalysis}}
+        </div>
+
+        <p *ngIf="!geminiAnalysis && !loading" style="color: #666; font-style: italic;">
+          Generating analysis...
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- ALL FACILITIES IN ONE TABLE WITH COLUMNS - CLICKABLE -->
+    <ion-card *ngIf="facilities.length > 0">
+      <ion-card-header>
+        <ion-card-title class="section-title">
+          📋 All Facilities by Category
+        </ion-card-title>
+        <ion-card-subtitle style="margin-top: 8px; color: #666;">
+          Click on any facility to view its location on the map
+        </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="table-scroll">
+          <table class="facility-table">
+            <thead>
+              <tr>
+                <th class="school-header">
+                  <ion-icon name="school"></ion-icon>
+                  Schools ({{facilityTypes.schools}})
+                </th>
+                <th class="police-header">
+                  <ion-icon name="shield"></ion-icon>
+                  Police ({{facilityTypes.police}})
+                </th>
+                <th class="fire-header">
+                  <ion-icon name="flame"></ion-icon>
+                  Fire ({{facilityTypes.fire}})
+                </th>
+                <th class="healthcare-header">
+                  <ion-icon name="medical"></ion-icon>
+                  Healthcare ({{facilityTypes.healthcare}})
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of getMaxRows(); let i = index">
+                <td class="school-cell">
+                  <span 
+                    *ngIf="getFacilityObjectByIndex('school', i)" 
+                    class="facility-link"
+                    (click)="showFacilityOnMap(getFacilityObjectByIndex('school', i))">
+                    {{getFacilityObjectByIndex('school', i)?.name || '-'}}
+                    <ion-icon name="location" class="location-icon"></ion-icon>
+                  </span>
+                  <span *ngIf="!getFacilityObjectByIndex('school', i)">-</span>
+                </td>
+                <td class="police-cell">
+                  <span 
+                    *ngIf="getFacilityObjectByIndex('police', i)" 
+                    class="facility-link"
+                    (click)="showFacilityOnMap(getFacilityObjectByIndex('police', i))">
+                    {{getFacilityObjectByIndex('police', i)?.name || '-'}}
+                    <ion-icon name="location" class="location-icon"></ion-icon>
+                  </span>
+                  <span *ngIf="!getFacilityObjectByIndex('police', i)">-</span>
+                </td>
+                <td class="fire-cell">
+                  <span 
+                    *ngIf="getFacilityObjectByIndex('fire', i)" 
+                    class="facility-link"
+                    (click)="showFacilityOnMap(getFacilityObjectByIndex('fire', i))">
+                    {{getFacilityObjectByIndex('fire', i)?.name || '-'}}
+                    <ion-icon name="location" class="location-icon"></ion-icon>
+                  </span>
+                  <span *ngIf="!getFacilityObjectByIndex('fire', i)">-</span>
+                </td>
+                <td class="healthcare-cell">
+                  <span 
+                    *ngIf="getFacilityObjectByIndex('healthcare', i)" 
+                    class="facility-link"
+                    (click)="showFacilityOnMap(getFacilityObjectByIndex('healthcare', i))">
+                    {{getFacilityObjectByIndex('healthcare', i)?.name || '-'}}
+                    <ion-icon name="location" class="location-icon"></ion-icon>
+                  </span>
+                  <span *ngIf="!getFacilityObjectByIndex('healthcare', i)">-</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- No Facilities Message -->
+    <ion-card *ngIf="facilities.length === 0">
+      <ion-card-content style="text-align: center; padding: 30px;">
+        <ion-icon name="alert-circle-outline" style="font-size: 48px; color: #666;"></ion-icon>
+        <p style="margin-top: 10px; color: #666;">No facilities found in this ward.</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

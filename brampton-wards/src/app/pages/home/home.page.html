@@ -1,0 +1,50 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="transparent">
+    <ion-buttons slot="end">
+      <ion-button (click)="goToLogin()" fill="clear">
+        Login
+      </ion-button>
+      <ion-button (click)="goToSignup()" fill="solid" color="primary">
+        Sign Up
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content">
+  <div class="hero-section">
+    <div class="hero-content">
+      <ion-icon name="map" class="app-icon"></ion-icon>
+      <h1 class="app-name">Brampton Wards</h1>
+      <p class="app-tagline">Explore infrastructure and services across all 10 wards</p>
+      
+      <div class="cta-buttons">
+        <ion-button (click)="goToSignup()" size="large" expand="block">
+          Get Started
+        </ion-button>
+        <ion-button (click)="goToLogin()" size="large" expand="block" fill="outline">
+          I have an account
+        </ion-button>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <ion-icon name="school" color="primary"></ion-icon>
+          <p>Schools</p>
+        </div>
+        <div class="feature">
+          <ion-icon name="shield" color="danger"></ion-icon>
+          <p>Police</p>
+        </div>
+        <div class="feature">
+          <ion-icon name="flame" color="warning"></ion-icon>
+          <p>Fire</p>
+        </div>
+        <div class="feature">
+          <ion-icon name="medical" color="success"></ion-icon>
+          <p>Healthcare</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
